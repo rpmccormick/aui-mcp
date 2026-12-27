@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "io.github.rpmccormick/aui-mcp",
-  "description": "Compile raw AI agent JSON, SQL, CSV, and URLs into interactive 2-Line DataTables, Sankey/ECharts, Omni-Time V3 Timelines & DayPilot Tapes in <50ms.",
-  "version": "2.6.5",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.svsrva/aui-mcp",
+  "description": "Turn AI agent JSON, SQL & CSV into interactive DataTables, ECharts, Sankey & timelines in <50ms.",
+  "version": "2.6.6",
   "websiteUrl": "https://svsrva.com/aui/",
   "repository": {
     "url": "https://github.com/rpmccormick/aui-mcp",
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "aui-mcp",
-      "version": "2.6.5",
+      "version": "2.6.6",
       "transport": {
         "type": "stdio"
       },

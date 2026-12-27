@@ -1,11 +1,11 @@
 {
   "name": "aui-mcp",
-  "version": "2.6.5",
-  "mcpName": "io.github.rpmccormick/aui-mcp",
+  "version": "2.6.6",
+  "mcpName": "com.svsrva/aui-mcp",
   "description": "Model Context Protocol (MCP) server for AUI (Agentic User Interface) — turn raw agent JSON, SQL rows, CSV, and URLs into interactive 2-Line DataTables, Zero-Clip Sankey & Apache ECharts, Omni-Time V3 Spatial Timelines, and DayPilot 2D Resource Tapes in <50ms.",
   "main": "index.js",
   "bin": {
-    "aui-mcp": "./index.js"
+    "aui-mcp": "index.js"
   },
   "files": [
     "index.js",
@@ -38,7 +38,7 @@
   "homepage": "https://svsrva.com/aui/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rpmccormick/aui-mcp.git"
+    "url": "git+https://github.com/rpmccormick/aui-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/rpmccormick/aui-mcp/issues"
