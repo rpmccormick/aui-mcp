@@ -58,12 +58,26 @@ async function forwardRpc(line) {
       headers['Authorization'] = `Bearer ${API_KEY}`;
     }
 
-    const res = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(parsed),
-      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(TIMEOUT_MS) : undefined
-    });
+    const body = JSON.stringify(parsed);
+    let res;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers,
+          body,
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(TIMEOUT_MS) : undefined
+        });
+        if (res.status !== 502 && res.status !== 503 && res.status !== 504) {
+          break;
+        }
+      } catch (netErr) {
+        if (attempt === 2) throw netErr;
+      }
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 900 * (attempt + 1)));
+      }
+    }
 
     if (isNotification || res.status === 202 || res.status === 204) {
       return;
@@ -71,9 +85,14 @@ async function forwardRpc(line) {
 
     const text = await res.text();
     if (text && text.trim()) {
+      let jsonOut;
+      try {
+        jsonOut = JSON.parse(text);
+      } catch (parseErr) {
+        throw new Error(`HTTP ${res.status} non-JSON response from upstream`);
+      }
       // Ensure single-line JSON output per MCP stdio specification
-      const compact = JSON.stringify(JSON.parse(text));
-      process.stdout.write(compact + '\n');
+      process.stdout.write(JSON.stringify(jsonOut) + '\n');
     }
   } catch (err) {
     if (!isNotification) {
