@@ -43,7 +43,7 @@
   "bugs": {
     "url": "https://github.com/rpmccormick/aui-mcp/issues"
   },
-  "author": "Ryan McCormick <rpmccormick@gmail.com> (https://svsrva.com)",
+  "author": "Surround View Systems RVA Inc. (https://svsrva.com/aui/)",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"

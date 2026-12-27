@@ -16,4 +16,4 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities privately via [GitHub Private Vulnerability Reporting](https://github.com/rpmccormick/aui-mcp/security/advisories/new) or by emailing **surroundviewsystems@gmail.com** rather than opening a public issue. We acknowledge reports within 24 hours and ship verified fixes promptly.
+Please report security vulnerabilities privately via [GitHub Private Vulnerability Reporting](https://github.com/rpmccormick/aui-mcp/security/advisories/new) or our spam-protected contact desk at [svsrva.com/#contactSection](https://svsrva.com/#contactSection) rather than opening a public issue. We acknowledge reports within 24 hours and ship verified fixes promptly.
