@@ -1,6 +1,7 @@
 {
   "name": "aui-mcp",
-  "version": "2.6.4",
+  "version": "2.6.5",
+  "mcpName": "io.github.rpmccormick/aui-mcp",
   "description": "Model Context Protocol (MCP) server for AUI (Agentic User Interface) — turn raw agent JSON, SQL rows, CSV, and URLs into interactive 2-Line DataTables, Zero-Clip Sankey & Apache ECharts, Omni-Time V3 Spatial Timelines, and DayPilot 2D Resource Tapes in <50ms.",
   "main": "index.js",
   "bin": {
@@ -13,7 +14,8 @@
     "SECURITY.md",
     "LICENSE",
     "glama.json",
-    "smithery.yaml"
+    "smithery.yaml",
+    "server.json"
   ],
   "scripts": {
     "start": "node index.js",
